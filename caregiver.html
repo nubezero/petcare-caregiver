@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetCare - Cuidador de Mascotas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            background: #f7f3eb;
+            color: #1a1a1a;
+            padding: 16px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+        .container {
+            max-width: 480px;
+            width: 100%;
+        }
+        .header {
+            background: linear-gradient(135deg, #2c2822, #4a3f37);
+            color: white;
+            padding: 24px 20px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 24px;
+            font-weight: 700;
+        }
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #f0ebe3;
+            padding-bottom: 12px;
+            margin-bottom: 14px;
+        }
+        .card-header h2 {
+            font-size: 16px;
+            color: #2c2822;
+        }
+        .progress-bar {
+            background: #e8e0d8;
+            border-radius: 8px;
+            height: 8px;
+            overflow: hidden;
+            margin-bottom: 4px;
+        }
+        .progress-bar .fill {
+            height: 100%;
+            background: #4caf50;
+            border-radius: 8px;
+            width: 0%;
+        }
+        .progress-text {
+            font-size: 13px;
+            color: #666;
+            text-align: right;
+        }
+        .task-list {
+            list-style: none;
+            padding: 0;
+        }
+        .task-item {
+            padding: 14px 16px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            background: #faf8f6;
+            border-left: 4px solid #ff9800;
+        }
+        .task-item.done {
+            background: #f0f7ee;
+            border-left-color: #4caf50;
+        }
+        .task-item .task-title {
+            font-weight: 600;
+            font-size: 15px;
+        }
+        .task-item .task-time {
+            font-size: 13px;
+            color: #888;
+            margin-top: 4px;
+        }
+        .task-status {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 10px;
+            border-radius: 12px;
+            display: inline-block;
+        }
+        .task-status.done {
+            background: #4caf50;
+            color: white;
+        }
+        .task-status.pending {
+            background: #ff9800;
+            color: white;
+        }
+        .note-box {
+            background: #fffde7;
+            border-radius: 12px;
+            padding: 16px;
+            border: 1px solid #fff3cd;
+        }
+        .note-box p {
+            font-size: 15px;
+            color: #3e2e1a;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 30px 20px;
+            color: #888;
+        }
+        .empty-state .emoji {
+            font-size: 48px;
+            display: block;
+            margin-bottom: 12px;
+        }
+        .loading {
+            text-align: center;
+            padding: 40px 20px;
+        }
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #e8e0d8;
+            border-top-color: #2c2822;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 12px;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .footer {
+            text-align: center;
+            font-size: 12px;
+            color: #bbb;
+            padding: 16px 0 8px;
+            border-top: 1px solid #e8e0d8;
+            margin-top: 8px;
+        }
+        .count {
+            font-size: 12px;
+            color: #999;
+            background: #f5f0ea;
+            padding: 2px 12px;
+            border-radius: 20px;
+        }
+        .badge-petcare {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 11px;
+            margin-top: 8px;
+            font-weight: 600;
+        }
+        .subtitle {
+            font-size: 13px;
+            opacity: 0.8;
+            margin-top: 4px;
+        }
+        .pet-emoji {
+            font-size: 40px;
+            display: block;
+            margin-bottom: 4px;
+        }
+        @media (max-width: 400px) {
+            .header h1 { font-size: 20px; }
+            .task-item { padding: 12px 14px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <span class="pet-emoji" id="petEmoji">🐾</span>
+        <h1 id="petName">Cargando...</h1>
+        <p class="subtitle">Panel de cuidado para el cuidador</p>
+        <span class="badge-petcare">🐕 PetCare</span>
+    </div>
+
+    <div id="content">
+        <div class="loading" id="loadingState">
+            <div class="spinner"></div>
+            <p>Cargando información...</p>
+        </div>
+
+        <div id="mainContent" style="display:none;">
+            <div class="card">
+                <div class="card-header">
+                    <h2>📋 Tareas del día</h2>
+                    <span class="count" id="taskCount">0</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="fill" id="progressFill"></div>
+                </div>
+                <div class="progress-text" id="progressText">0 de 0 completadas</div>
+                <ul class="task-list" id="taskList">
+                    <li class="empty-state">
+                        <span class="emoji">📭</span>
+                        <p>No hay tareas asignadas</p>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="card" id="noteCard" style="display:none;">
+                <div class="card-header">
+                    <h2>📝 Nota del cuidador</h2>
+                </div>
+                <div class="note-box" id="noteContent">
+                    <p>Cargando nota...</p>
+                </div>
+            </div>
+
+            <div class="card" style="background:#f5f0ea; text-align:center; border:none;">
+                <p style="font-size:13px; color:#666;">
+                    📱 Esta vista está optimizada para móviles
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <span id="footerText">PetCare · Cuidado de mascotas</span>
+    </div>
+</div>
+
+<script>
+    function getParameterByName(name) {
+        return new URLSearchParams(window.location.search).get(name);
+    }
+
+    function decodeData(encoded) {
+        try {
+            return JSON.parse(atob(decodeURIComponent(encoded)));
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function escapeHtml(text) {
+        if (!text) return '';
+        return text.replace(/[&<>"']/g, function(m) {
+            const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
+            return map[m];
+        });
+    }
+
+    function renderUI(data) {
+        document.getElementById('loadingState').style.display = 'none';
+        document.getElementById('mainContent').style.display = 'block';
+
+        if (!data) {
+            document.getElementById('petName').textContent = '🐾 Mascota';
+            document.getElementById('taskList').innerHTML = `
+                <li class="empty-state">
+                    <span class="emoji">⚠️</span>
+                    <p>No se pudieron cargar los datos</p>
+                </li>`;
+            return;
+        }
+
+        document.getElementById('petName').textContent = data.petName || 'Mascota';
+        document.getElementById('petEmoji').textContent = '🐾';
+
+        const tasks = data.tasks || [];
+        const taskList = document.getElementById('taskList');
+
+        if (tasks.length === 0) {
+            taskList.innerHTML = `
+                <li class="empty-state">
+                    <span class="emoji">📭</span>
+                    <p>No hay tareas asignadas</p>
+                </li>`;
+        } else {
+            taskList.innerHTML = tasks.map(task => {
+                const isDone = task.completed === true;
+                return `
+                    <li class="task-item ${isDone ? 'done' : ''}">
+                        <div class="task-title">${escapeHtml(task.description || 'Sin descripción')}</div>
+                        <div class="task-time">
+                            ${escapeHtml(task.time || '--:--')}
+                            <span class="task-status ${isDone ? 'done' : 'pending'}">
+                                ${isDone ? '✅ Completada' : '⏳ Pendiente'}
+                            </span>
+                        </div>
+                    </li>
+                `;
+            }).join('');
+        }
+
+        const total = tasks.length;
+        const completed = tasks.filter(t => t.completed === true).length;
+        const percent = total > 0 ? Math.round((completed / total) * 100) : 0;
+
+        document.getElementById('taskCount').textContent = total;
+        document.getElementById('progressFill').style.width = percent + '%';
+        document.getElementById('progressText').textContent = `${completed} de ${total} completadas`;
+
+        const note = data.note || '';
+        if (note && note.trim() !== '') {
+            document.getElementById('noteCard').style.display = 'block';
+            document.getElementById('noteContent').innerHTML = `<p>${escapeHtml(note)}</p>`;
+        } else {
+            document.getElementById('noteCard').style.display = 'none';
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const encodedData = getParameterByName('data');
+        if (encodedData) {
+            renderUI(decodeData(encodedData));
+        } else {
+            document.getElementById('loadingState').style.display = 'none';
+            document.getElementById('mainContent').style.display = 'block';
+            document.getElementById('petName').textContent = '🐾 Mascota';
+            document.getElementById('taskList').innerHTML = `
+                <li class="empty-state">
+                    <span class="emoji">🔗</span>
+                    <p>Enlace sin información</p>
+                    <p style="font-size:12px; color:#aaa;">Comparte el enlace desde la app PetCare</p>
+                </li>`;
+        }
+        document.getElementById('footerText').textContent = 
+            `PetCare · Cuidado de mascotas · ${new Date().getFullYear()}`;
+    });
+</script>
+</body>
+</html>
