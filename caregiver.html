@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
     <title>PetCare - Cuidador de Mascotas</title>
     <style>
-        /* ===== RESET ===== */
         * {
             margin: 0;
             padding: 0;
@@ -14,9 +13,9 @@
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
-            background: #f0ebe4;
+            background: #f0ebe5;
             color: #1a1a1a;
-            padding: 16px;
+            padding: 12px;
             min-height: 100vh;
             display: flex;
             justify-content: center;
@@ -27,89 +26,87 @@
             max-width: 480px;
             width: 100%;
             margin: 0 auto;
-            animation: fadeIn 0.6s ease;
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* ===== HEADER ===== */
+        /* ========== HEADER ========== */
         .header {
-            background: linear-gradient(145deg, #2c2822, #4a3f37);
+            background: linear-gradient(145deg, #2c2822, #5a4a3a);
             color: white;
-            padding: 28px 24px;
+            padding: 24px 20px;
             border-radius: 24px;
-            margin-bottom: 20px;
+            margin-bottom: 16px;
             text-align: center;
+            box-shadow: 0 8px 30px rgba(44, 40, 34, 0.3);
             position: relative;
             overflow: hidden;
-            box-shadow: 0 8px 32px rgba(44, 40, 34, 0.25);
+            animation: slideDown 0.6s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .header::after {
             content: '';
             position: absolute;
             top: -60px;
-            right: -60px;
-            width: 200px;
-            height: 200px;
-            background: rgba(255, 255, 255, 0.04);
+            right: -40px;
+            width: 180px;
+            height: 180px;
+            background: radial-gradient(circle, rgba(255,255,255,0.06) 0%, transparent 70%);
             border-radius: 50%;
         }
 
         .header .pet-emoji {
-            font-size: 52px;
+            font-size: 44px;
             display: block;
             margin-bottom: 4px;
-            animation: bounce 2s infinite;
+            animation: pulse 2s ease-in-out infinite;
         }
 
-        @keyframes bounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-6px); }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
         }
 
         .header h1 {
-            font-size: 28px;
-            font-weight: 800;
+            font-size: 24px;
+            font-weight: 700;
             letter-spacing: -0.5px;
         }
 
         .header .subtitle {
-            font-size: 13px;
+            font-size: 12px;
             opacity: 0.7;
-            margin-top: 4px;
-            font-weight: 400;
+            margin-top: 2px;
         }
 
-        .header .badge-petcare {
+        .header .badge {
             display: inline-block;
-            background: rgba(255, 255, 255, 0.12);
-            padding: 4px 18px;
+            background: rgba(255,255,255,0.12);
+            padding: 3px 14px;
             border-radius: 20px;
-            font-size: 11px;
-            margin-top: 10px;
+            font-size: 10px;
+            margin-top: 8px;
             font-weight: 600;
             letter-spacing: 0.3px;
             backdrop-filter: blur(4px);
-            border: 1px solid rgba(255, 255, 255, 0.06);
         }
 
-        /* ===== CARD ===== */
+        /* ========== CARD ========== */
         .card {
             background: white;
             border-radius: 20px;
-            padding: 24px 20px;
-            margin-bottom: 16px;
-            box-shadow: 0 2px 16px rgba(0, 0, 0, 0.05);
-            border: 1px solid rgba(0, 0, 0, 0.02);
-            animation: slideUp 0.5s ease;
+            padding: 18px;
+            margin-bottom: 14px;
+            box-shadow: 0 2px 16px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(0, 0, 0, 0.03);
+            animation: fadeUp 0.5s ease-out;
         }
 
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateY(30px); }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
@@ -117,90 +114,71 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 18px;
+            border-bottom: 2px solid #f0ebe3;
+            padding-bottom: 12px;
+            margin-bottom: 14px;
         }
 
         .card-header h2 {
-            font-size: 18px;
+            font-size: 16px;
             font-weight: 700;
             color: #2c2822;
         }
 
         .card-header .count {
-            font-size: 13px;
+            font-size: 12px;
             color: #888;
             background: #f5f0ea;
-            padding: 4px 16px;
+            padding: 2px 14px;
             border-radius: 20px;
             font-weight: 600;
         }
 
-        /* ===== PROGRESS ===== */
+        /* ========== PROGRESS ========== */
         .progress-container {
-            margin-bottom: 18px;
+            margin-bottom: 16px;
         }
 
         .progress-bar {
-            background: #ece6df;
+            background: #e8e0d8;
             border-radius: 12px;
-            height: 10px;
+            height: 8px;
             overflow: hidden;
-            position: relative;
         }
 
         .progress-bar .fill {
             height: 100%;
             background: linear-gradient(90deg, #66bb6a, #43a047);
             border-radius: 12px;
-            transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
             width: 0%;
-            position: relative;
-        }
-
-        .progress-bar .fill::after {
-            content: '';
-            position: absolute;
-            right: 0;
-            top: 0;
-            width: 20px;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3));
-            border-radius: 12px;
-            animation: shimmer 2s infinite;
-        }
-
-        @keyframes shimmer {
-            0% { opacity: 0; }
-            50% { opacity: 1; }
-            100% { opacity: 0; }
         }
 
         .progress-text {
-            font-size: 13px;
+            font-size: 12px;
             color: #888;
             text-align: right;
-            margin-top: 6px;
+            margin-top: 4px;
             font-weight: 500;
         }
 
-        /* ===== TASK LIST ===== */
+        /* ========== TASK ITEMS ========== */
         .task-list {
             list-style: none;
             padding: 0;
         }
 
         .task-item {
-            padding: 16px 18px;
+            padding: 14px 16px;
             border-radius: 14px;
-            margin-bottom: 10px;
-            background: #faf8f6;
+            margin-bottom: 8px;
+            background: #f8f6f3;
             border-left: 4px solid #ff9800;
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             cursor: pointer;
             display: flex;
             align-items: center;
-            gap: 14px;
-            position: relative;
+            gap: 12px;
         }
 
         .task-item:active {
@@ -208,35 +186,46 @@
         }
 
         .task-item.done {
-            background: #e8f5e9;
+            background: #edf7ea;
             border-left-color: #4caf50;
         }
 
-        .task-item .task-check {
-            width: 30px;
-            height: 30px;
-            min-width: 30px;
+        .task-item.done .task-title {
+            text-decoration: line-through;
+            color: #888;
+        }
+
+        .task-item .check {
+            width: 26px;
+            height: 26px;
+            min-width: 26px;
             border-radius: 50%;
             border: 2.5px solid #d0c8c0;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: all 0.3s ease;
             background: white;
-            font-size: 14px;
-            font-weight: 700;
-            color: white;
+            flex-shrink: 0;
         }
 
-        .task-item.done .task-check {
+        .task-item.done .check {
             background: #4caf50;
             border-color: #4caf50;
-            transform: scale(1.05);
-            box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+            animation: pop 0.3s ease;
         }
 
-        .task-item.done .task-check::after {
+        @keyframes pop {
+            0% { transform: scale(0.8); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .task-item.done .check::after {
             content: '✓';
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
         }
 
         .task-item .task-content {
@@ -250,32 +239,26 @@
             transition: all 0.3s ease;
         }
 
-        .task-item.done .task-title {
-            text-decoration: line-through;
-            color: #888;
-        }
-
         .task-item .task-time {
-            font-size: 13px;
+            font-size: 12px;
             color: #999;
-            margin-top: 3px;
+            margin-top: 2px;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             flex-wrap: wrap;
         }
 
         .task-status {
-            font-size: 11px;
+            font-size: 10px;
             font-weight: 600;
-            padding: 3px 12px;
+            padding: 2px 10px;
             border-radius: 20px;
             display: inline-block;
-            transition: all 0.3s ease;
         }
 
         .task-status.done {
-            background: #c8e6c9;
+            background: #e8f5e9;
             color: #2e7d32;
         }
 
@@ -286,107 +269,73 @@
 
         .task-completed-time {
             font-size: 11px;
-            color: #888;
+            color: #aaa;
             font-weight: 400;
-            opacity: 0.8;
         }
 
-        /* ===== NOTE (integrada de forma elegante) ===== */
-        .note-section {
-            background: linear-gradient(135deg, #fffde7, #fff8e1);
-            border-radius: 16px;
-            padding: 18px 20px;
-            border: 1px solid #fff3cd;
-            margin-top: 16px;
-            position: relative;
-            transition: all 0.3s ease;
-        }
-
-        .note-section .note-icon {
-            position: absolute;
-            top: -12px;
-            right: 16px;
-            font-size: 22px;
+        /* ========== NOTE ========== */
+        .note-box {
             background: #fffde7;
-            padding: 0 6px;
+            border-radius: 14px;
+            padding: 14px 16px;
+            border: 1px solid #fff3cd;
         }
 
-        .note-section .note-label {
+        .note-box .note-label {
             font-size: 10px;
             font-weight: 700;
             color: #b8956a;
             text-transform: uppercase;
-            letter-spacing: 0.8px;
-            margin-bottom: 6px;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
         }
 
-        .note-section p {
-            font-size: 15px;
-            line-height: 1.6;
+        .note-box p {
+            font-size: 14px;
+            line-height: 1.5;
             color: #3e2e1a;
-            font-weight: 400;
         }
 
-        .note-section .note-empty {
+        .note-empty {
             color: #bbb;
             font-style: italic;
+            font-size: 13px;
         }
 
-        .note-section .btn-edit-note {
-            margin-top: 12px;
-            padding: 8px 16px;
-            background: transparent;
-            border: 1.5px dashed #b8956a;
-            border-radius: 10px;
-            color: #8d6e3f;
-            font-weight: 600;
-            font-size: 12px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            width: 100%;
-        }
-
-        .note-section .btn-edit-note:hover {
-            background: rgba(184, 149, 106, 0.08);
-            border-style: solid;
-        }
-
-        /* ===== BUTTONS ===== */
+        /* ========== BUTTONS ========== */
         .actions-row {
             display: flex;
             gap: 10px;
-            margin-top: 18px;
+            margin-top: 14px;
         }
 
         .btn {
             flex: 1;
-            padding: 13px 16px;
-            border-radius: 14px;
+            padding: 10px 14px;
+            border-radius: 12px;
             border: none;
             font-weight: 600;
-            font-size: 14px;
+            font-size: 13px;
             cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: all 0.25s ease;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
-            min-height: 50px;
+            gap: 6px;
         }
 
         .btn:active {
-            transform: scale(0.95);
+            transform: scale(0.96);
         }
 
         .btn-primary {
-            background: linear-gradient(135deg, #2c2822, #4a3f37);
+            background: #2c2822;
             color: white;
-            box-shadow: 0 4px 16px rgba(44, 40, 34, 0.2);
         }
 
         .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 24px rgba(44, 40, 34, 0.3);
+            background: #4a3f37;
+            box-shadow: 0 4px 16px rgba(44, 40, 34, 0.25);
         }
 
         .btn-outline {
@@ -397,80 +346,83 @@
 
         .btn-outline:hover {
             background: #f5f0eb;
-            transform: translateY(-2px);
         }
 
         .btn-success {
-            background: linear-gradient(135deg, #43a047, #66bb6a);
+            background: #4caf50;
             color: white;
-            box-shadow: 0 4px 16px rgba(76, 175, 80, 0.25);
         }
 
         .btn-success:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 24px rgba(76, 175, 80, 0.35);
+            background: #388e3c;
+            box-shadow: 0 4px 16px rgba(76, 175, 80, 0.3);
         }
 
-        /* ===== EMPTY STATE ===== */
+        .btn-sm {
+            padding: 8px 16px;
+            font-size: 12px;
+        }
+
+        /* ========== EMPTY ========== */
         .empty-state {
             text-align: center;
-            padding: 36px 20px;
+            padding: 30px 16px;
         }
 
         .empty-state .emoji {
-            font-size: 48px;
+            font-size: 40px;
             display: block;
-            margin-bottom: 12px;
+            margin-bottom: 8px;
         }
 
         .empty-state p {
-            color: #888;
-            font-size: 14px;
+            color: #999;
+            font-size: 13px;
         }
 
-        /* ===== LOADING ===== */
+        /* ========== LOADING ========== */
         .loading {
             text-align: center;
-            padding: 48px 20px;
+            padding: 40px 20px;
         }
 
         .spinner {
-            width: 44px;
-            height: 44px;
+            width: 40px;
+            height: 40px;
             border: 4px solid #e8e0d8;
             border-top-color: #4a3f37;
             border-radius: 50%;
             animation: spin 0.8s linear infinite;
-            margin: 0 auto 14px;
+            margin: 0 auto 12px;
         }
 
         @keyframes spin {
             to { transform: rotate(360deg); }
         }
 
-        /* ===== FOOTER ===== */
+        /* ========== FOOTER ========== */
         .footer {
             text-align: center;
-            font-size: 12px;
+            font-size: 11px;
             color: #ccc;
-            padding: 20px 0 12px;
+            padding: 16px 0 8px;
             border-top: 1px solid #e8e0d8;
-            margin-top: 8px;
+            margin-top: 6px;
         }
 
-        /* ===== TOAST ===== */
+        /* ========== TOAST ========== */
         .toast {
             position: fixed;
-            bottom: 30px;
+            bottom: 24px;
             left: 50%;
             transform: translateX(-50%) translateY(100px);
             background: #2c2822;
             color: white;
-            padding: 14px 28px;
-            border-radius: 16px;
+            padding: 12px 24px;
+            border-radius: 14px;
             font-weight: 500;
-            font-size: 14px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            font-size: 13px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
             opacity: 0;
             transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
             z-index: 999;
@@ -484,22 +436,17 @@
             transform: translateX(-50%) translateY(0);
         }
 
-        .toast.success {
-            background: #2e7d32;
-        }
+        .toast.success { background: #2e7d32; }
+        .toast.info { background: #1565c0; }
+        .toast.warning { background: #e65100; }
 
-        .toast.info {
-            background: #1565c0;
-        }
-
-        /* ===== RESPONSIVE ===== */
+        /* ========== RESPONSIVE ========== */
         @media (max-width: 400px) {
-            .header h1 { font-size: 22px; }
-            .header { padding: 20px 16px; }
-            .task-item { padding: 14px 14px; }
+            .header h1 { font-size: 20px; }
+            .header { padding: 18px 14px; }
+            .task-item { padding: 12px 14px; }
             .task-item .task-title { font-size: 14px; }
             .actions-row { flex-direction: column; }
-            .btn { min-height: 46px; }
         }
     </style>
 </head>
@@ -511,14 +458,14 @@
         <span class="pet-emoji" id="petEmoji">🐾</span>
         <h1 id="petName">Cargando...</h1>
         <p class="subtitle">Panel de cuidado para el cuidador</p>
-        <span class="badge-petcare">🐕 PetCare · modo cuidador</span>
+        <span class="badge">🐕 PetCare · modo cuidador</span>
     </div>
 
     <div id="content">
         <!-- Loading -->
         <div class="loading" id="loadingState">
             <div class="spinner"></div>
-            <p style="color:#888;">Cargando información...</p>
+            <p style="color:#888; font-size:13px;">Cargando información...</p>
         </div>
 
         <!-- Main Content -->
@@ -539,27 +486,30 @@
 
                 <ul class="task-list" id="taskList"></ul>
 
-                <!-- NOTA DEL CUIDADOR (integrada debajo de las tareas) -->
-                <div class="note-section" id="noteSection">
-                    <span class="note-icon">📝</span>
-                    <div class="note-label">Mensaje del cuidador</div>
-                    <p id="noteText">No hay nota del cuidador</p>
-                    <button class="btn-edit-note" id="btnEditNote">✏️ Escribir nota para el dueño</button>
-                </div>
-
-                <!-- Botones de acción -->
                 <div class="actions-row">
-                    <button class="btn btn-primary" id="btnSaveProgress">
-                        💾 Guardar
-                    </button>
-                    <button class="btn btn-outline" id="btnResetTasks">
-                        🔄 Reiniciar
+                    <button class="btn btn-primary" id="btnSaveProgress">💾 Guardar</button>
+                    <button class="btn btn-outline" id="btnResetTasks">🔄 Reiniciar</button>
+                </div>
+            </div>
+
+            <!-- NOTA DEL CUIDADOR -->
+            <div class="card" id="noteCard">
+                <div class="card-header">
+                    <h2>📝 Nota para el dueño</h2>
+                </div>
+                <div class="note-box" id="noteContent">
+                    <div class="note-label">Mensaje del cuidador</div>
+                    <p id="noteText" class="note-empty">No hay nota del cuidador</p>
+                </div>
+                <div style="margin-top:12px;">
+                    <button class="btn btn-success btn-sm" id="btnEditNote" style="width:100%;">
+                        ✏️ Escribir nota
                     </button>
                 </div>
             </div>
 
             <!-- INFO -->
-            <div style="text-align:center; padding:8px 0 4px;">
+            <div class="card" style="background:transparent; box-shadow:none; border:none; text-align:center; padding:8px 0;">
                 <p style="font-size:12px; color:#bbb;">
                     📱 Los cambios se guardan automáticamente
                 </p>
@@ -567,7 +517,6 @@
         </div>
     </div>
 
-    <!-- FOOTER -->
     <div class="footer">
         <span id="footerText">PetCare · Cuidado de mascotas</span>
     </div>
@@ -584,10 +533,9 @@
     let petName = 'Mascota';
     let petEmoji = '🐾';
     let caregiverNote = '';
-    let dataLoaded = false;
 
     // ============================================================
-    // 2. PARSEAR DATOS
+    // 2. UTILIDADES
     // ============================================================
     function getParameterByName(name) {
         return new URLSearchParams(window.location.search).get(name);
@@ -601,57 +549,65 @@
         }
     }
 
-    // ============================================================
-    // 3. TOAST
-    // ============================================================
+    function escapeHtml(text) {
+        if (!text) return '';
+        return text.replace(/[&<>"']/g, function(m) {
+            const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
+            return map[m];
+        });
+    }
+
     function showToast(message, type = 'info') {
         const toast = document.getElementById('toast');
         toast.textContent = message;
         toast.className = 'toast ' + type + ' show';
         clearTimeout(toast._timeout);
-        toast._timeout = setTimeout(() => {
-            toast.classList.remove('show');
-        }, 2500);
+        toast._timeout = setTimeout(() => toast.classList.remove('show'), 2500);
     }
 
     // ============================================================
-    // 4. RENDERIZAR
+    // 3. PERSISTENCIA
     // ============================================================
-    function renderUI(data) {
-        const loadingState = document.getElementById('loadingState');
-        const mainContent = document.getElementById('mainContent');
+    function getStorageKey() {
+        return 'petcare_' + petName.replace(/\s/g, '_').toLowerCase();
+    }
 
-        loadingState.style.display = 'none';
-        mainContent.style.display = 'block';
+    function saveToStorage() {
+        try {
+            const data = {
+                tasks: tasks.map(t => ({
+                    description: t.description,
+                    time: t.time,
+                    completed: t.completed,
+                    completedTime: t.completedTime
+                })),
+                note: caregiverNote
+            };
+            localStorage.setItem(getStorageKey(), JSON.stringify(data));
+        } catch (e) {}
+    }
 
-        if (!data) {
-            document.getElementById('petName').textContent = '🐾 Mascota';
-            document.getElementById('taskList').innerHTML = `
-                <li class="empty-state">
-                    <span class="emoji">⚠️</span>
-                    <p>No se pudieron cargar los datos</p>
-                </li>`;
-            return;
-        }
-
-        petName = data.petName || 'Mascota';
-        petEmoji = data.petEmoji || '🐾';
-        tasks = data.tasks || [];
-        caregiverNote = data.note || '';
-
-        document.getElementById('petName').textContent = petName;
-        document.getElementById('petEmoji').textContent = petEmoji;
-
-        renderTasks();
-        renderNote();
-        setupEventListeners();
-        dataLoaded = true;
+    function loadFromStorage() {
+        try {
+            const saved = localStorage.getItem(getStorageKey());
+            if (saved) {
+                const parsed = JSON.parse(saved);
+                if (parsed.tasks && parsed.tasks.length === tasks.length) {
+                    tasks = parsed.tasks;
+                }
+                if (parsed.note !== undefined) {
+                    caregiverNote = parsed.note;
+                }
+                return true;
+            }
+        } catch (e) {}
+        return false;
     }
 
     // ============================================================
-    // 5. RENDER TAREAS
+    // 4. RENDER
     // ============================================================
-    function renderTasks() {
+    function render() {
         const taskList = document.getElementById('taskList');
 
         if (!tasks || tasks.length === 0) {
@@ -660,38 +616,28 @@
                     <span class="emoji">📭</span>
                     <p>No hay tareas asignadas</p>
                 </li>`;
-            return;
+        } else {
+            taskList.innerHTML = tasks.map((task, index) => {
+                const isDone = task.completed === true;
+                return `
+                    <li class="task-item ${isDone ? 'done' : ''}" data-index="${index}" onclick="toggleTask(${index})">
+                        <div class="check"></div>
+                        <div class="task-content">
+                            <div class="task-title">${escapeHtml(task.description || 'Sin descripción')}</div>
+                            <div class="task-time">
+                                ${escapeHtml(task.time || '--:--')}
+                                <span class="task-status ${isDone ? 'done' : 'pending'}">
+                                    ${isDone ? '✅ Completada' : '⏳ Pendiente'}
+                                </span>
+                                ${isDone && task.completedTime ? `<span class="task-completed-time">(${escapeHtml(task.completedTime)})</span>` : ''}
+                            </div>
+                        </div>
+                    </li>
+                `;
+            }).join('');
         }
 
-        taskList.innerHTML = tasks.map((task, index) => {
-            const isDone = task.completed === true;
-            const statusClass = isDone ? 'done' : 'pending';
-            const statusText = isDone ? '✅ Completada' : '⏳ Pendiente';
-            const completedTime = task.completedTime ? 
-                `<span class="task-completed-time">(${task.completedTime})</span>` : '';
-
-            return `
-                <li class="task-item ${isDone ? 'done' : ''}" data-index="${index}" onclick="toggleTask(${index})">
-                    <div class="task-check"></div>
-                    <div class="task-content">
-                        <div class="task-title">${escapeHtml(task.description || 'Sin descripción')}</div>
-                        <div class="task-time">
-                            ${escapeHtml(task.time || '--:--')}
-                            <span class="task-status ${statusClass}">${statusText}</span>
-                            ${completedTime}
-                        </div>
-                    </div>
-                </li>
-            `;
-        }).join('');
-
-        updateProgress();
-    }
-
-    // ============================================================
-    // 6. PROGRESO
-    // ============================================================
-    function updateProgress() {
+        // Progreso
         const total = tasks.length;
         const completed = tasks.filter(t => t.completed === true).length;
         const percent = total > 0 ? Math.round((completed / total) * 100) : 0;
@@ -699,12 +645,8 @@
         document.getElementById('taskCount').textContent = total;
         document.getElementById('progressFill').style.width = percent + '%';
         document.getElementById('progressText').textContent = `${completed} de ${total} completadas`;
-    }
 
-    // ============================================================
-    // 7. NOTA
-    // ============================================================
-    function renderNote() {
+        // Nota
         const noteText = document.getElementById('noteText');
         if (caregiverNote && caregiverNote.trim() !== '') {
             noteText.textContent = caregiverNote;
@@ -716,12 +658,12 @@
     }
 
     // ============================================================
-    // 8. INTERACCIONES
+    // 5. ACCIONES
     // ============================================================
     function toggleTask(index) {
         if (!tasks[index]) return;
         tasks[index].completed = !tasks[index].completed;
-        
+
         if (tasks[index].completed) {
             const now = new Date();
             const hour = now.getHours() % 12 || 12;
@@ -732,116 +674,84 @@
             tasks[index].completedTime = null;
         }
 
-        renderTasks();
-        saveToLocalStorage();
+        render();
+        saveToStorage();
         showToast('✅ Tarea actualizada', 'success');
-    }
-
-    function saveProgress() {
-        saveToLocalStorage();
-        showToast('💾 Progreso guardado', 'success');
     }
 
     function resetTasks() {
         if (!confirm('¿Reiniciar todas las tareas?')) return;
-        
-        tasks.forEach(t => {
-            t.completed = false;
-            t.completedTime = null;
-        });
-
-        renderTasks();
-        saveToLocalStorage();
+        tasks.forEach(t => { t.completed = false; t.completedTime = null; });
+        render();
+        saveToStorage();
         showToast('🔄 Tareas reiniciadas', 'info');
     }
 
+    function saveProgress() {
+        saveToStorage();
+        showToast('💾 Progreso guardado', 'success');
+    }
+
     function editNote() {
-        const currentNote = caregiverNote || '';
-        const newNote = prompt('✏️ Escribe una nota para el dueño:', currentNote);
-        
+        const newNote = prompt('✏️ Escribe una nota para el dueño:', caregiverNote || '');
         if (newNote !== null) {
             caregiverNote = newNote.trim();
-            renderNote();
-            saveToLocalStorage();
+            render();
+            saveToStorage();
             showToast('📝 Nota guardada', 'success');
         }
     }
 
     // ============================================================
-    // 9. PERSISTENCIA LOCAL
+    // 6. INICIALIZAR
     // ============================================================
-    function saveToLocalStorage() {
-        if (!dataLoaded) return;
-        try {
-            const petKey = petName.replace(/\s/g, '_').toLowerCase();
-            const dataToSave = {
-                tasks: tasks.map(t => ({
-                    description: t.description,
-                    time: t.time,
-                    completed: t.completed,
-                    completedTime: t.completedTime
-                })),
-                note: caregiverNote
-            };
-            localStorage.setItem('petcare_' + petKey, JSON.stringify(dataToSave));
-        } catch (e) {}
-    }
+    function init(data) {
+        document.getElementById('loadingState').style.display = 'none';
+        document.getElementById('mainContent').style.display = 'block';
 
-    function loadFromLocalStorage(data) {
-        if (!data || !data.petName) return data;
-        try {
-            const petKey = data.petName.replace(/\s/g, '_').toLowerCase();
-            const saved = localStorage.getItem('petcare_' + petKey);
-            if (saved) {
-                const parsed = JSON.parse(saved);
-                if (parsed.tasks) data.tasks = parsed.tasks;
-                if (parsed.note !== undefined) data.note = parsed.note;
-            }
-        } catch (e) {}
-        return data;
-    }
+        petName = data?.petName || 'Mascota';
+        petEmoji = data?.petEmoji || '🐾';
+        tasks = data?.tasks || [];
 
-    // ============================================================
-    // 10. EVENT LISTENERS
-    // ============================================================
-    function setupEventListeners() {
+        document.getElementById('petName').textContent = petName;
+        document.getElementById('petEmoji').textContent = petEmoji;
+
+        // Cargar datos guardados
+        loadFromStorage();
+
+        render();
+
+        // Event listeners
         document.getElementById('btnSaveProgress').addEventListener('click', saveProgress);
         document.getElementById('btnResetTasks').addEventListener('click', resetTasks);
         document.getElementById('btnEditNote').addEventListener('click', editNote);
+
+        document.getElementById('footerText').textContent =
+            `PetCare · ${new Date().getFullYear()}`;
     }
 
-    // ============================================================
-    // 11. UTILIDADES
-    // ============================================================
-    function escapeHtml(text) {
-        if (!text) return '';
-        const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
-        return text.replace(/[&<>"']/g, function(m) { return map[m]; });
-    }
-
-    // ============================================================
-    // 12. INICIALIZAR
-    // ============================================================
     document.addEventListener('DOMContentLoaded', function() {
-        const encodedData = getParameterByName('data');
-        
-        if (encodedData) {
-            let data = decodeData(encodedData);
-            data = loadFromLocalStorage(data);
-            renderUI(data);
-        } else {
-            document.getElementById('loadingState').style.display = 'none';
-            document.getElementById('mainContent').style.display = 'block';
-            document.getElementById('petName').textContent = '🐾 Mascota';
-            document.getElementById('taskList').innerHTML = `
-                <li class="empty-state">
-                    <span class="emoji">🔗</span>
-                    <p>Enlace sin información</p>
-                </li>`;
+        const encoded = getParameterByName('data');
+        if (encoded) {
+            const data = decodeData(encoded);
+            if (data) {
+                init(data);
+                return;
+            }
         }
 
-        document.getElementById('footerText').textContent = 
-            `PetCare · Cuidado de mascotas · ${new Date().getFullYear()}`;
+        // Sin datos
+        document.getElementById('loadingState').style.display = 'none';
+        document.getElementById('mainContent').style.display = 'block';
+        document.getElementById('petName').textContent = '🐾 Mascota';
+        document.getElementById('taskList').innerHTML = `
+            <li class="empty-state">
+                <span class="emoji">🔗</span>
+                <p>Enlace sin información</p>
+                <p style="font-size:12px; color:#aaa;">Comparte desde la app PetCare</p>
+            </li>`;
+        document.getElementById('footerText').textContent =
+            `PetCare · ${new Date().getFullYear()}`;
     });
 </script>
 
