@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
     <title>PetCare - Cuidador de Mascotas</title>
     <style>
         * {
@@ -10,9 +10,10 @@
             padding: 0;
             box-sizing: border-box;
         }
+
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
-            background: #f7f3eb;
+            background: #f5f0eb;
             color: #1a1a1a;
             padding: 16px;
             min-height: 100vh;
@@ -20,230 +21,530 @@
             justify-content: center;
             align-items: flex-start;
         }
+
         .container {
             max-width: 480px;
             width: 100%;
+            margin: 0 auto;
         }
+
+        /* HEADER */
         .header {
-            background: linear-gradient(135deg, #2c2822, #4a3f37);
+            background: linear-gradient(135deg, #2c2822, #5a4a3a);
             color: white;
-            padding: 24px 20px;
-            border-radius: 20px;
+            padding: 28px 24px;
+            border-radius: 24px;
             margin-bottom: 20px;
             text-align: center;
+            box-shadow: 0 8px 24px rgba(44, 40, 34, 0.25);
+            position: relative;
+            overflow: hidden;
         }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -30%;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+        }
+
+        .header .pet-emoji {
+            font-size: 48px;
+            display: block;
+            margin-bottom: 6px;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+        }
+
         .header h1 {
-            font-size: 24px;
+            font-size: 26px;
             font-weight: 700;
+            letter-spacing: -0.5px;
         }
+
+        .header .subtitle {
+            font-size: 13px;
+            opacity: 0.75;
+            margin-top: 4px;
+            font-weight: 400;
+        }
+
+        .header .badge-petcare {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 4px 16px;
+            border-radius: 20px;
+            font-size: 11px;
+            margin-top: 10px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            backdrop-filter: blur(4px);
+        }
+
+        /* CARD */
         .card {
             background: white;
-            border-radius: 16px;
+            border-radius: 20px;
             padding: 20px;
             margin-bottom: 16px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(0, 0, 0, 0.03);
+            transition: transform 0.2s ease;
         }
+
         .card-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
             border-bottom: 2px solid #f0ebe3;
-            padding-bottom: 12px;
-            margin-bottom: 14px;
+            padding-bottom: 14px;
+            margin-bottom: 16px;
         }
+
         .card-header h2 {
-            font-size: 16px;
+            font-size: 17px;
+            font-weight: 700;
             color: #2c2822;
         }
+
+        .card-header .count {
+            font-size: 12px;
+            color: #888;
+            background: #f5f0ea;
+            padding: 3px 14px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        /* PROGRESS BAR */
+        .progress-container {
+            margin-bottom: 18px;
+        }
+
         .progress-bar {
             background: #e8e0d8;
-            border-radius: 8px;
-            height: 8px;
+            border-radius: 12px;
+            height: 10px;
             overflow: hidden;
-            margin-bottom: 4px;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.06);
         }
+
         .progress-bar .fill {
             height: 100%;
-            background: #4caf50;
-            border-radius: 8px;
+            background: linear-gradient(90deg, #4caf50, #66bb6a);
+            border-radius: 12px;
+            transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
             width: 0%;
         }
+
         .progress-text {
             font-size: 13px;
             color: #666;
             text-align: right;
+            margin-top: 6px;
+            font-weight: 500;
         }
+
+        /* TASK LIST */
         .task-list {
             list-style: none;
             padding: 0;
         }
+
         .task-item {
-            padding: 14px 16px;
-            border-radius: 12px;
+            padding: 16px 18px;
+            border-radius: 14px;
             margin-bottom: 10px;
             background: #faf8f6;
-            border-left: 4px solid #ff9800;
+            border-left: 5px solid #ff9800;
+            transition: all 0.25s ease;
+            cursor: pointer;
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 14px;
         }
+
+        .task-item:active {
+            transform: scale(0.98);
+        }
+
         .task-item.done {
             background: #f0f7ee;
             border-left-color: #4caf50;
         }
+
+        .task-item.done .task-title {
+            text-decoration: line-through;
+            color: #888;
+        }
+
+        .task-item .task-check {
+            width: 28px;
+            height: 28px;
+            min-width: 28px;
+            border-radius: 50%;
+            border: 2.5px solid #d0c8c0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .task-item.done .task-check {
+            background: #4caf50;
+            border-color: #4caf50;
+        }
+
+        .task-item.done .task-check::after {
+            content: '✓';
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .task-item .task-content {
+            flex: 1;
+        }
+
         .task-item .task-title {
             font-weight: 600;
             font-size: 15px;
+            color: #1a1a1a;
+            transition: all 0.3s ease;
         }
+
         .task-item .task-time {
             font-size: 13px;
-            color: #888;
-            margin-top: 4px;
+            color: #999;
+            margin-top: 3px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
         }
+
         .task-status {
             font-size: 11px;
             font-weight: 600;
-            padding: 2px 10px;
-            border-radius: 12px;
+            padding: 3px 12px;
+            border-radius: 20px;
             display: inline-block;
         }
+
         .task-status.done {
-            background: #4caf50;
-            color: white;
+            background: #e8f5e9;
+            color: #2e7d32;
         }
+
         .task-status.pending {
-            background: #ff9800;
-            color: white;
+            background: #fff3e0;
+            color: #e65100;
         }
+
+        .task-status.completed-time {
+            font-size: 11px;
+            color: #888;
+            font-weight: 400;
+        }
+
+        /* NOTE SECTION */
         .note-box {
-            background: #fffde7;
-            border-radius: 12px;
-            padding: 16px;
+            background: linear-gradient(135deg, #fffde7, #fff8e1);
+            border-radius: 14px;
+            padding: 18px 20px;
             border: 1px solid #fff3cd;
+            position: relative;
         }
+
+        .note-box::before {
+            content: '📝';
+            position: absolute;
+            top: -10px;
+            right: 16px;
+            font-size: 20px;
+        }
+
         .note-box p {
             font-size: 15px;
+            line-height: 1.6;
             color: #3e2e1a;
+            font-weight: 400;
         }
+
+        .note-box .note-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: #b8956a;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        .note-empty {
+            color: #bbb;
+            font-style: italic;
+            text-align: center;
+            padding: 12px;
+        }
+
+        /* EMPTY STATE */
         .empty-state {
             text-align: center;
-            padding: 30px 20px;
-            color: #888;
+            padding: 36px 20px;
         }
+
         .empty-state .emoji {
             font-size: 48px;
             display: block;
             margin-bottom: 12px;
         }
+
+        .empty-state p {
+            color: #888;
+            font-size: 14px;
+        }
+
+        /* LOADING */
         .loading {
             text-align: center;
-            padding: 40px 20px;
+            padding: 48px 20px;
         }
+
         .spinner {
-            width: 40px;
-            height: 40px;
+            width: 44px;
+            height: 44px;
             border: 4px solid #e8e0d8;
-            border-top-color: #2c2822;
+            border-top-color: #4a3f37;
             border-radius: 50%;
             animation: spin 0.8s linear infinite;
-            margin: 0 auto 12px;
+            margin: 0 auto 14px;
         }
+
         @keyframes spin {
             to { transform: rotate(360deg); }
         }
+
+        /* FOOTER */
         .footer {
             text-align: center;
             font-size: 12px;
-            color: #bbb;
-            padding: 16px 0 8px;
+            color: #ccc;
+            padding: 20px 0 12px;
             border-top: 1px solid #e8e0d8;
             margin-top: 8px;
         }
-        .count {
-            font-size: 12px;
-            color: #999;
-            background: #f5f0ea;
-            padding: 2px 12px;
-            border-radius: 20px;
+
+        /* BOTONERA DE ACCIONES */
+        .actions-bar {
+            display: flex;
+            gap: 10px;
+            margin-top: 16px;
+            flex-wrap: wrap;
         }
-        .badge-petcare {
-            display: inline-block;
-            background: rgba(255,255,255,0.15);
-            padding: 4px 14px;
-            border-radius: 20px;
-            font-size: 11px;
-            margin-top: 8px;
+
+        .btn {
+            flex: 1;
+            min-width: 100px;
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: none;
             font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
         }
-        .subtitle {
-            font-size: 13px;
-            opacity: 0.8;
-            margin-top: 4px;
+
+        .btn-primary {
+            background: #2c2822;
+            color: white;
         }
-        .pet-emoji {
-            font-size: 40px;
-            display: block;
-            margin-bottom: 4px;
+
+        .btn-primary:hover {
+            background: #4a3f37;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(44, 40, 34, 0.25);
         }
+
+        .btn-primary:active {
+            transform: scale(0.97);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #2c2822;
+            border: 2px solid #2c2822;
+        }
+
+        .btn-outline:hover {
+            background: #f5f0eb;
+        }
+
+        .btn-success {
+            background: #4caf50;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #388e3c;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+        }
+
+        /* RESPONSIVE */
         @media (max-width: 400px) {
-            .header h1 { font-size: 20px; }
-            .task-item { padding: 12px 14px; }
+            .header h1 { font-size: 22px; }
+            .header { padding: 20px 16px; }
+            .task-item { padding: 14px 14px; }
+            .task-item .task-title { font-size: 14px; }
+        }
+
+        /* TOAST NOTIFICATION */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #2c2822;
+            color: white;
+            padding: 14px 28px;
+            border-radius: 16px;
+            font-weight: 500;
+            font-size: 14px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 999;
+            pointer-events: none;
+            max-width: 90%;
+            text-align: center;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .toast.success {
+            background: #2e7d32;
+        }
+
+        .toast.info {
+            background: #1565c0;
+        }
+
+        /* BADGE */
+        .badge-petcare small {
+            font-size: 10px;
+            opacity: 0.7;
         }
     </style>
 </head>
 <body>
+
 <div class="container">
+    <!-- HEADER -->
     <div class="header">
         <span class="pet-emoji" id="petEmoji">🐾</span>
         <h1 id="petName">Cargando...</h1>
         <p class="subtitle">Panel de cuidado para el cuidador</p>
-        <span class="badge-petcare">🐕 PetCare</span>
+        <span class="badge-petcare">🐕 PetCare <small>· modo cuidador</small></span>
     </div>
 
     <div id="content">
+        <!-- Loading -->
         <div class="loading" id="loadingState">
             <div class="spinner"></div>
-            <p>Cargando información...</p>
+            <p style="color:#888;">Cargando información...</p>
         </div>
 
+        <!-- Main Content -->
         <div id="mainContent" style="display:none;">
-            <div class="card">
+            <!-- TAREAS -->
+            <div class="card" id="tasksCard">
                 <div class="card-header">
                     <h2>📋 Tareas del día</h2>
                     <span class="count" id="taskCount">0</span>
                 </div>
-                <div class="progress-bar">
-                    <div class="fill" id="progressFill"></div>
+
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="fill" id="progressFill"></div>
+                    </div>
+                    <div class="progress-text" id="progressText">0 de 0 completadas</div>
                 </div>
-                <div class="progress-text" id="progressText">0 de 0 completadas</div>
-                <ul class="task-list" id="taskList">
-                    <li class="empty-state">
-                        <span class="emoji">📭</span>
-                        <p>No hay tareas asignadas</p>
-                    </li>
-                </ul>
+
+                <ul class="task-list" id="taskList"></ul>
+
+                <!-- Botones de acción -->
+                <div class="actions-bar">
+                    <button class="btn btn-primary" id="btnSaveProgress">
+                        💾 Guardar progreso
+                    </button>
+                    <button class="btn btn-outline" id="btnResetTasks">
+                        🔄 Reiniciar
+                    </button>
+                </div>
             </div>
 
+            <!-- NOTA DEL CUIDADOR -->
             <div class="card" id="noteCard" style="display:none;">
                 <div class="card-header">
-                    <h2>📝 Nota del cuidador</h2>
+                    <h2>📝 Nota para el dueño</h2>
                 </div>
                 <div class="note-box" id="noteContent">
+                    <div class="note-label">Mensaje del cuidador</div>
                     <p>Cargando nota...</p>
+                </div>
+                <div style="margin-top:12px;">
+                    <button class="btn btn-success" id="btnEditNote" style="width:100%;">
+                        ✏️ Escribir nota para el dueño
+                    </button>
                 </div>
             </div>
 
-            <div class="card" style="background:#f5f0ea; text-align:center; border:none;">
-                <p style="font-size:13px; color:#666;">
+            <!-- INFO -->
+            <div class="card" style="background:#f5f0ea; text-align:center; border: none; box-shadow: none;">
+                <p style="font-size:13px; color:#888;">
                     📱 Esta vista está optimizada para móviles
+                </p>
+                <p style="font-size:11px; color:#bbb; margin-top:4px;">
+                    Los cambios se guardan automáticamente al marcar tareas
                 </p>
             </div>
         </div>
     </div>
 
+    <!-- FOOTER -->
     <div class="footer">
         <span id="footerText">PetCare · Cuidado de mascotas</span>
     </div>
 </div>
 
+<!-- TOAST NOTIFICATION -->
+<div class="toast" id="toast"></div>
+
 <script>
+    // ============================================================
+    // 1. ESTADO DE LA APLICACIÓN
+    // ============================================================
+    let appData = null;
+    let tasks = [];
+    let petName = 'Mascota';
+    let petEmoji = '🐾';
+    let caregiverNote = '';
+
+    // ============================================================
+    // 2. PARSEAR DATOS DESDE LA URL
+    // ============================================================
     function getParameterByName(name) {
         return new URLSearchParams(window.location.search).get(name);
     }
@@ -256,17 +557,28 @@
         }
     }
 
-    function escapeHtml(text) {
-        if (!text) return '';
-        return text.replace(/[&<>"']/g, function(m) {
-            const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
-            return map[m];
-        });
+    // ============================================================
+    // 3. TOAST NOTIFICATIONS
+    // ============================================================
+    function showToast(message, type = 'info') {
+        const toast = document.getElementById('toast');
+        toast.textContent = message;
+        toast.className = 'toast ' + type + ' show';
+        clearTimeout(toast._timeout);
+        toast._timeout = setTimeout(() => {
+            toast.classList.remove('show');
+        }, 3000);
     }
 
+    // ============================================================
+    // 4. RENDERIZAR INTERFAZ
+    // ============================================================
     function renderUI(data) {
-        document.getElementById('loadingState').style.display = 'none';
-        document.getElementById('mainContent').style.display = 'block';
+        const loadingState = document.getElementById('loadingState');
+        const mainContent = document.getElementById('mainContent');
+
+        loadingState.style.display = 'none';
+        mainContent.style.display = 'block';
 
         if (!data) {
             document.getElementById('petName').textContent = '🐾 Mascota';
@@ -274,39 +586,74 @@
                 <li class="empty-state">
                     <span class="emoji">⚠️</span>
                     <p>No se pudieron cargar los datos</p>
+                    <p style="font-size:12px; color:#aaa;">Verifica el enlace compartido</p>
                 </li>`;
             return;
         }
 
-        document.getElementById('petName').textContent = data.petName || 'Mascota';
-        document.getElementById('petEmoji').textContent = '🐾';
+        appData = data;
+        petName = data.petName || 'Mascota';
+        petEmoji = data.petEmoji || '🐾';
+        tasks = data.tasks || [];
+        caregiverNote = data.note || '';
 
-        const tasks = data.tasks || [];
+        // Actualizar header
+        document.getElementById('petName').textContent = petName;
+        document.getElementById('petEmoji').textContent = petEmoji;
+
+        renderTasks();
+        renderNote();
+
+        // Configurar eventos de los botones
+        setupEventListeners();
+    }
+
+    // ============================================================
+    // 5. RENDERIZAR TAREAS
+    // ============================================================
+    function renderTasks() {
         const taskList = document.getElementById('taskList');
 
-        if (tasks.length === 0) {
+        if (!tasks || tasks.length === 0) {
             taskList.innerHTML = `
                 <li class="empty-state">
                     <span class="emoji">📭</span>
                     <p>No hay tareas asignadas</p>
+                    <p style="font-size:12px; color:#aaa;">El cuidador no tiene tareas pendientes</p>
                 </li>`;
-        } else {
-            taskList.innerHTML = tasks.map(task => {
-                const isDone = task.completed === true;
-                return `
-                    <li class="task-item ${isDone ? 'done' : ''}">
+            return;
+        }
+
+        taskList.innerHTML = tasks.map((task, index) => {
+            const isDone = task.completed === true;
+            const statusClass = isDone ? 'done' : 'pending';
+            const statusText = isDone ? '✅ Completada' : '⏳ Pendiente';
+            const completedTime = task.completedTime ? 
+                `<span class="completed-time">(${task.completedTime})</span>` : '';
+
+            return `
+                <li class="task-item ${isDone ? 'done' : ''}" data-index="${index}" onclick="toggleTask(${index})">
+                    <div class="task-check"></div>
+                    <div class="task-content">
                         <div class="task-title">${escapeHtml(task.description || 'Sin descripción')}</div>
                         <div class="task-time">
                             ${escapeHtml(task.time || '--:--')}
-                            <span class="task-status ${isDone ? 'done' : 'pending'}">
-                                ${isDone ? '✅ Completada' : '⏳ Pendiente'}
-                            </span>
+                            <span class="task-status ${statusClass}">${statusText}</span>
+                            ${completedTime}
                         </div>
-                    </li>
-                `;
-            }).join('');
-        }
+                    </div>
+                </li>
+            `;
+        }).join('');
 
+        // Actualizar contador y progreso
+        updateProgress();
+    }
+
+    // ============================================================
+    // 6. ACTUALIZAR PROGRESO
+    // ============================================================
+    function updateProgress() {
         const total = tasks.length;
         const completed = tasks.filter(t => t.completed === true).length;
         const percent = total > 0 ? Math.round((completed / total) * 100) : 0;
@@ -314,20 +661,158 @@
         document.getElementById('taskCount').textContent = total;
         document.getElementById('progressFill').style.width = percent + '%';
         document.getElementById('progressText').textContent = `${completed} de ${total} completadas`;
+    }
 
-        const note = data.note || '';
-        if (note && note.trim() !== '') {
-            document.getElementById('noteCard').style.display = 'block';
-            document.getElementById('noteContent').innerHTML = `<p>${escapeHtml(note)}</p>`;
+    // ============================================================
+    // 7. RENDERIZAR NOTA
+    // ============================================================
+    function renderNote() {
+        const noteCard = document.getElementById('noteCard');
+        const noteContent = document.getElementById('noteContent');
+
+        if (caregiverNote && caregiverNote.trim() !== '') {
+            noteCard.style.display = 'block';
+            noteContent.innerHTML = `
+                <div class="note-label">Mensaje del cuidador</div>
+                <p>${escapeHtml(caregiverNote)}</p>
+            `;
         } else {
-            document.getElementById('noteCard').style.display = 'none';
+            noteCard.style.display = 'block';
+            noteContent.innerHTML = `
+                <div class="note-label">Mensaje del cuidador</div>
+                <p style="color:#bbb; font-style:italic;">No hay nota del cuidador</p>
+            `;
         }
     }
 
+    // ============================================================
+    // 8. FUNCIONES DE INTERACCIÓN
+    // ============================================================
+    function toggleTask(index) {
+        if (!tasks[index]) return;
+        tasks[index].completed = !tasks[index].completed;
+        
+        if (tasks[index].completed) {
+            const now = new Date();
+            const hour = now.getHours() % 12 || 12;
+            const ampm = now.getHours() >= 12 ? 'pm' : 'am';
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            tasks[index].completedTime = `Completado ${hour}:${minutes} ${ampm}`;
+        } else {
+            tasks[index].completedTime = null;
+        }
+
+        renderTasks();
+        showToast('✅ Tarea actualizada', 'success');
+        
+        // Guardar automáticamente
+        saveProgress();
+    }
+
+    function saveProgress() {
+        const dataToSave = {
+            tasks: tasks.map(t => ({
+                description: t.description,
+                time: t.time,
+                completed: t.completed,
+                completedTime: t.completedTime
+            })),
+            note: caregiverNote
+        };
+
+        // Guardar en localStorage para persistencia local
+        try {
+            const petKey = petName.replace(/\s/g, '_').toLowerCase();
+            localStorage.setItem('petcare_' + petKey, JSON.stringify(dataToSave));
+        } catch (e) {}
+
+        showToast('💾 Progreso guardado', 'info');
+    }
+
+    function resetTasks() {
+        if (!confirm('¿Reiniciar todas las tareas? Se marcarán como pendientes.')) return;
+        
+        tasks.forEach(t => {
+            t.completed = false;
+            t.completedTime = null;
+        });
+
+        renderTasks();
+        saveProgress();
+        showToast('🔄 Tareas reiniciadas', 'info');
+    }
+
+    function editNote() {
+        const currentNote = caregiverNote || '';
+        const newNote = prompt('✏️ Escribe una nota para el dueño:', currentNote);
+        
+        if (newNote !== null) {
+            caregiverNote = newNote.trim();
+            renderNote();
+            saveProgress();
+            showToast('📝 Nota guardada', 'success');
+        }
+    }
+
+    // ============================================================
+    // 9. CONFIGURAR EVENT LISTENERS
+    // ============================================================
+    function setupEventListeners() {
+        document.getElementById('btnSaveProgress').addEventListener('click', function() {
+            saveProgress();
+        });
+
+        document.getElementById('btnResetTasks').addEventListener('click', function() {
+            resetTasks();
+        });
+
+        document.getElementById('btnEditNote').addEventListener('click', function() {
+            editNote();
+        });
+    }
+
+    // ============================================================
+    // 10. UTILIDADES
+    // ============================================================
+    function escapeHtml(text) {
+        if (!text) return '';
+        const map = {
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#039;'
+        };
+        return text.replace(/[&<>"']/g, function(m) { return map[m]; });
+    }
+
+    // ============================================================
+    // 11. INICIALIZAR
+    // ============================================================
     document.addEventListener('DOMContentLoaded', function() {
         const encodedData = getParameterByName('data');
+        
         if (encodedData) {
-            renderUI(decodeData(encodedData));
+            const data = decodeData(encodedData);
+            
+            // Verificar si hay datos guardados en localStorage
+            if (data && data.petName) {
+                const petKey = data.petName.replace(/\s/g, '_').toLowerCase();
+                try {
+                    const saved = localStorage.getItem('petcare_' + petKey);
+                    if (saved) {
+                        const parsed = JSON.parse(saved);
+                        if (parsed.tasks) {
+                            data.tasks = parsed.tasks;
+                        }
+                        if (parsed.note !== undefined) {
+                            data.note = parsed.note;
+                        }
+                    }
+                } catch (e) {}
+            }
+            
+            renderUI(data);
         } else {
             document.getElementById('loadingState').style.display = 'none';
             document.getElementById('mainContent').style.display = 'block';
@@ -339,9 +824,11 @@
                     <p style="font-size:12px; color:#aaa;">Comparte el enlace desde la app PetCare</p>
                 </li>`;
         }
+
         document.getElementById('footerText').textContent = 
             `PetCare · Cuidado de mascotas · ${new Date().getFullYear()}`;
     });
 </script>
+
 </body>
 </html>
