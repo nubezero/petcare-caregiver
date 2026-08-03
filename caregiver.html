@@ -509,14 +509,14 @@
     // ============================================================
     // 1. CONFIGURACIÓN DE FIREBASE
     // ============================================================
-       const firebaseConfig = {
-      apiKey: "AIzaSyCIs6fs4gzykpbzVcEAqFA56hUhWucc71Q",
-      authDomain: "petcare-ea800.firebaseapp.com",
-      projectId: "petcare-ea800",
-      storageBucket: "petcare-ea800.firebasestorage.app",
-      messagingSenderId: "451788480186",
-      appId: "1:451788480186:web:ca57da505ffe6175b4ec83",
-      measurementId: "G-ZH0FPJMHPP"
+    const firebaseConfig = {
+        apiKey: "AIzaSyCIs6fs4gzykpbzVcEAqFA56hUhWucc71Q",
+        authDomain: "petcare-ea800.firebaseapp.com",
+        projectId: "petcare-ea800",
+        storageBucket: "petcare-ea800.firebasestorage.app",
+        messagingSenderId: "451788480186",
+        appId: "1:451788480186:web:ca57da505ffe6175b4ec83",
+        measurementId: "G-ZH0FPJMHPP"
     };
 
     // Inicializar Firebase
@@ -524,34 +524,12 @@
     const db = firebase.firestore();
 
     // ============================================================
-    // 2. OBTENER DATOS DE LA URL
+    // 2. OBTENER PETID DE LA URL
     // ============================================================
-    function getParameterByName(name) {
-        return new URLSearchParams(window.location.search).get(name);
+    function getPetIdFromUrl() {
+        const urlParams = new URLSearchParams(window.location.search);
+        return urlParams.get('petId');
     }
-
-    function decodeData(encoded) {
-        try {
-            return JSON.parse(atob(decodeURIComponent(encoded)));
-        } catch (e) {
-            return null;
-        }
-    }
-
-    function getPetId() {
-        const encoded = getParameterByName('data');
-        if (encoded) {
-            try {
-                const data = JSON.parse(atob(decodeURIComponent(encoded)));
-                return data.petId || 1;
-            } catch (e) {
-                return 1;
-            }
-        }
-        return 1;
-    }
-
-    const PET_ID = getPetId();
 
     // ============================================================
     // 3. ESTADO DE LA APLICACIÓN
@@ -588,14 +566,19 @@
     // 5. FIRESTORE - SINCRONIZACIÓN
     // ============================================================
     async function syncToFirestore(tasksData, note) {
+        const petId = getPetIdFromUrl();
+        if (!petId) {
+            console.error('No petId found in URL');
+            return false;
+        }
+
         try {
             await db.collection('pets')
-                .doc(PET_ID.toString())
+                .doc(petId)
                 .collection('caregiver_tasks')
                 .doc('tasks')
                 .set({
                     tasks: tasksData.map(t => ({
-                        id: t.id || null,
                         description: t.description,
                         time: t.time,
                         completed: t.completed,
@@ -605,7 +588,7 @@
                 });
 
             await db.collection('pets')
-                .doc(PET_ID.toString())
+                .doc(petId)
                 .set({
                     caregiverNote: note,
                     noteUpdated: firebase.firestore.FieldValue.serverTimestamp()
@@ -618,42 +601,6 @@
             console.error('Error sincronizando:', e);
             showToast('❌ Error al sincronizar', 'warning');
             return false;
-        }
-    }
-
-    async function loadFromFirestore() {
-        try {
-            // Cargar tareas
-            const tasksDoc = await db.collection('pets')
-                .doc(PET_ID.toString())
-                .collection('caregiver_tasks')
-                .doc('tasks')
-                .get();
-
-            if (tasksDoc.exists && tasksDoc.data() != null) {
-                const data = tasksDoc.data();
-                const tasksList = data.tasks || [];
-                if (tasksList.length > 0) {
-                    tasks = tasksList;
-                }
-            }
-
-            // Cargar nota
-            const petDoc = await db.collection('pets')
-                .doc(PET_ID.toString())
-                .get();
-
-            if (petDoc.exists && petDoc.data() != null) {
-                const note = petDoc.data()['caregiverNote'];
-                if (note) {
-                    caregiverNote = note;
-                }
-            }
-
-            render();
-            showToast(' Datos cargados desde la nube', 'info');
-        } catch (e) {
-            console.error('Error cargando desde Firestore:', e);
         }
     }
 
@@ -673,23 +620,6 @@
             };
             localStorage.setItem(getStorageKey(), JSON.stringify(data));
         } catch (e) {}
-    }
-
-    function loadFromStorage() {
-        try {
-            const saved = localStorage.getItem(getStorageKey());
-            if (saved) {
-                const parsed = JSON.parse(saved);
-                if (parsed.tasks && parsed.tasks.length === tasks.length) {
-                    tasks = parsed.tasks;
-                }
-                if (parsed.note !== undefined) {
-                    caregiverNote = parsed.note;
-                }
-                return true;
-            }
-        } catch (e) {}
-        return false;
     }
 
     // ============================================================
@@ -797,28 +727,65 @@
     // ============================================================
     // 9. INICIALIZAR
     // ============================================================
-    function init(data) {
+    function init() {
+        const petId = getPetIdFromUrl();
+        
         document.getElementById('loadingState').style.display = 'none';
         document.getElementById('mainContent').style.display = 'block';
 
-        petName = data?.petName || 'Mascota';
-        petEmoji = data?.petEmoji || '🐾';
-        tasks = data?.tasks || [];
+        if (!petId) {
+            document.getElementById('petName').textContent = '🐾 Error';
+            document.getElementById('taskList').innerHTML = `
+                <li class="empty-state">
+                    <span class="emoji">🔗</span>
+                    <p>Enlace sin información de mascota</p>
+                    <p style="font-size:12px; color:#aaa;">Comparte desde la app PetCare</p>
+                </li>`;
+            return;
+        }
 
-        document.getElementById('petName').textContent = petName;
-        document.getElementById('petEmoji').textContent = petEmoji;
+        // Cargar datos desde Firestore en tiempo real
+        const petDocRef = db.collection('pets').doc(petId);
+        const tasksDocRef = petDocRef.collection('caregiver_tasks').doc('tasks');
 
-        // Cargar desde Firestore primero, luego local
-        loadFromFirestore().then(() => {
-            // Si Firestore no tiene datos, cargar desde localStorage
-            const saved = localStorage.getItem(getStorageKey());
-            if (saved && tasks.length === 0) {
-                loadFromStorage();
-                render();
+        // Escuchar cambios en las tareas
+        tasksDocRef.onSnapshot((docSnapshot) => {
+            if (docSnapshot.exists) {
+                const data = docSnapshot.data();
+                if (data && data.tasks) {
+                    tasks = data.tasks;
+                    render();
+                    saveToStorage(); // Guardar en local para respaldo
+                }
             }
+        }, (error) => {
+            console.error("Error escuchando tareas:", error);
         });
 
-        render();
+        // Escuchar cambios en la nota
+        petDocRef.onSnapshot((docSnapshot) => {
+            if (docSnapshot.exists) {
+                const data = docSnapshot.data();
+                if (data && data.caregiverNote !== undefined) {
+                    caregiverNote = data.caregiverNote || '';
+                    render();
+                    saveToStorage(); // Guardar en local para respaldo
+                }
+            }
+        }, (error) => {
+            console.error("Error escuchando nota:", error);
+        });
+
+        // Obtener el nombre de la mascota (solo una vez)
+        petDocRef.get().then((doc) => {
+            if (doc.exists) {
+                const data = doc.data();
+                petName = data?.name || 'Mascota';
+                petEmoji = data?.emoji || '🐾';
+                document.getElementById('petName').textContent = petName;
+                document.getElementById('petEmoji').textContent = petEmoji;
+            }
+        });
 
         // Event listeners
         document.getElementById('btnSaveProgress').addEventListener('click', saveProgress);
@@ -829,29 +796,7 @@
             `PetCare · ${new Date().getFullYear()}`;
     }
 
-    document.addEventListener('DOMContentLoaded', function() {
-        const encoded = getParameterByName('data');
-        if (encoded) {
-            const data = decodeData(encoded);
-            if (data) {
-                init(data);
-                return;
-            }
-        }
-
-        // Sin datos
-        document.getElementById('loadingState').style.display = 'none';
-        document.getElementById('mainContent').style.display = 'block';
-        document.getElementById('petName').textContent = '🐾 Mascota';
-        document.getElementById('taskList').innerHTML = `
-            <li class="empty-state">
-                <span class="emoji">🔗</span>
-                <p>Enlace sin información</p>
-                <p style="font-size:12px; color:#aaa;">Comparte desde la app PetCare</p>
-            </li>`;
-        document.getElementById('footerText').textContent =
-            `PetCare · ${new Date().getFullYear()}`;
-    });
+    document.addEventListener('DOMContentLoaded', init);
 </script>
 
 </body>
